@@ -1,4 +1,63 @@
-Welcome to the SoCalBeach4Life wiki!
+Welcome to the SoCalBeach4Life wiki! I hate my life
+
+## User Stuff
+
+User Registration
+
+User Signup. Can redirect intents inside the if else. task.getException() will display why user signup failed. 
+```Java
+FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        mAuth.createUserWithEmailAndPassword("echeng68@usc.edu", "password").addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task)
+                    {
+                        if (task.isSuccessful()) {
+                            System.out.println(getApplicationContext() + "Registration successful!");
+
+                        }
+                        else {
+
+                            // Registration failed
+                            System.out.println(task.getException());
+                            System.out.println(
+                                            getApplicationContext() +
+                                            " Registration failed!!"
+                                                    + " Please try again later");
+
+                        }
+                    }
+                });
+```
+
+User Login.
+```Java
+FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        mAuth.signInWithEmailAndPassword("echeng68@usc.edu", "password").addOnCompleteListener(new OnCompleteListener<AuthResult>() {
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task)
+                    {
+                        if (task.isSuccessful()) {
+                            System.out.println(getApplicationContext() + "Registration successful!");
+
+                            // if the user created intent to login activity
+                            FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+                            System.out.println(user.getDisplayName()); 
+                            System.out.println(user.getEmail());
+                            System.out.println(user.getUid());
+                        }
+                        else {
+
+                            // Registration failed
+                            System.out.println(task.getException());
+                            System.out.println(
+                                            getApplicationContext() +
+                                            " Login failed!!"
+                                                    + " Please try again later");
+                        }
+                    }
+                });
+```
+
 
 ## Beach Access.  
 
