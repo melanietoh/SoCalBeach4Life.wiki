@@ -4,7 +4,7 @@ Welcome to the SoCalBeach4Life wiki! I hate my life
 
 User Registration
 
-User Signup. Can redirect intents inside the if else. task.getException() will display why user signup failed. 
+User Signup. Can redirect intents inside the if else. task.getException() will display why user signup failed. IMPORTANT: REPLACE "Eric Cheng" with value pulled from text field (must do textfield.getText or whatever inside the if, variables will be out of scope) to set display Name
 ```Java
 FirebaseAuth mAuth = FirebaseAuth.getInstance();
         mAuth.createUserWithEmailAndPassword("echeng68@usc.edu", "password").addOnCompleteListener(new OnCompleteListener<AuthResult>() {
@@ -13,6 +13,12 @@ FirebaseAuth mAuth = FirebaseAuth.getInstance();
                     {
                         if (task.isSuccessful()) {
                             System.out.println(getApplicationContext() + "Registration successful!");
+FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+                            UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
+                                    .setDisplayName("Eric Cheng").build();
+
+                            user.updateProfile(profileUpdates);
 
                         }
                         else {
