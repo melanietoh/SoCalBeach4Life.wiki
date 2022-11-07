@@ -4,7 +4,8 @@ Welcome to the SoCalBeach4Life wiki!
 
 Get list of beaches. Work must be done inside function
 
-`FirebaseDatabase root = FirebaseDatabase.getInstance();
+```
+FirebaseDatabase root = FirebaseDatabase.getInstance();
         root.getReference("beaches").get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DataSnapshot> task) {
@@ -18,4 +19,5 @@ Get list of beaches. Work must be done inside function
                     Log.d("firebase", String.valueOf(yourStringArray));
                 }
             }
-        });`
+        });
+```
