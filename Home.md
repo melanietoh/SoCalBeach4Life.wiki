@@ -4,35 +4,44 @@ when you use these you will see import issues. Hover and use suggested import. I
 
 User Registration
 
-User Signup. Can redirect intents inside the if else. task.getException() will display why user signup failed. IMPORTANT: REPLACE "Eric Cheng" with value pulled from text field (must do textfield.getText or whatever inside the if, variables will be out of scope) to set display Name
+User Signup. Can redirect intents inside the if else. task.getException() will display why user signup failed. IMPORTANT: REPLACE `displayName = "Eric Cheng"` with value pulled from text field (must do textfield.getText or whatever inside the if, variables will be out of scope) to set display Name
 ```Java
 FirebaseAuth mAuth = FirebaseAuth.getInstance();
         mAuth.createUserWithEmailAndPassword("echeng68@usc.edu", "password").addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task)
-                    {
-                        if (task.isSuccessful()) {
-                            System.out.println(getApplicationContext() + "Registration successful!");
-FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+            @Override
+            public void onComplete(@NonNull Task<AuthResult> task)
+            {
+                if (task.isSuccessful()) {
+                    System.out.println(getApplicationContext() + "Registration successful!");
+                    FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
-                            UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
-                                    .setDisplayName("Eric Cheng").build();
+                    String displayName = "Eric Cheng";
 
-                            user.updateProfile(profileUpdates);
+                    UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
+                            .setDisplayName(displayName).build();
 
-                        }
-                        else {
+                    user.updateProfile(profileUpdates);
 
-                            // Registration failed
-                            System.out.println(task.getException());
-                            System.out.println(
-                                            getApplicationContext() +
-                                            " Registration failed!!"
-                                                    + " Please try again later");
+                    FirebaseDatabase root;
+                    DatabaseReference reference;
+                    root = FirebaseDatabase.getInstance();
 
-                        }
-                    }
-                });
+                    UserModel newUser = new UserModel(user.getUid(),user.getEmail(),user.getDisplayName(), new ArrayList<>(), new ArrayList<>());
+                    reference = root.getReference("users");
+                    reference.child(newUser.getUid()).setValue(newUser);
+                }
+                else {
+
+                    // Registration failed
+                    System.out.println(task.getException());
+                    System.out.println(
+                            getApplicationContext() +
+                                    " Registration failed!!"
+                                    + " Please try again later");
+
+                }
+            }
+        });
 ```
 
 User Login.
