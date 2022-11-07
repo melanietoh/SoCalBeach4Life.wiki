@@ -109,9 +109,16 @@ FirebaseDatabase root = FirebaseDatabase.getInstance();
 
 ## Reviews
 
-Create Review.
+Create Review. Beach name (first parameter) must match! User Id is auto pulled in. Function will do nothing if user is not logged in when called.
 
 ```Java
+/**
+     * Craetes a review tied to a user and a beach
+     * @param beachName Must match beach name exactly (BeachModel.getName())
+     * @param rating double for how many stars out of 5
+     * @param message Optional field. Leave empty string if no message. CANNOT BE NULL
+     */
+DatabaseHelper.createReview("beach2", 2.3, "I hate this beach!");
 
 ```
 
