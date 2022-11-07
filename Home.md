@@ -1,4 +1,4 @@
-Welcome to the SoCalBeach4Life wiki! I hate my life
+when you use these you will see import issues. Hover and use suggested import. In case of conflict, **DO NOT USE KOTLIN IMPORT.** Always use google import
 
 ## User Stuff
 
