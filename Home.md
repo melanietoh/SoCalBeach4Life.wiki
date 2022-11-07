@@ -58,6 +58,16 @@ FirebaseAuth mAuth = FirebaseAuth.getInstance();
                 });
 ```
 
+Accessing User info. Can be done anywhere as long as past login/signin flow
+```Java
+FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+if (user != null) {
+    // Name, email address, uid
+    String name = user.getDisplayName();
+    String email = user.getEmail();
+    String uid = user.getUid();
+}
+```
 
 ## Beach Access.  
 
