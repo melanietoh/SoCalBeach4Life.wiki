@@ -1,4 +1,4 @@
-Create new beach.
+Create new beach. beach name must be sync'd to the beach name when making beachmodel
 
 ```Java
 FirebaseDatabase root;
@@ -6,8 +6,8 @@ FirebaseDatabase root;
         root = FirebaseDatabase.getInstance();
 
 ArrayList<ReviewModel> testReviews = new ArrayList<>();
-        testReviews.add(new ReviewModel("uid", "eric", "displayeric", "beach sucks", 1.0));
-        testReviews.add(new ReviewModel("uid", "arella", "displayarella", "beach rocks", 5.0));
+        testReviews.add(new ReviewModel("uid", "beach1" "eric", "displayeric", "beach sucks", 1.0));
+        testReviews.add(new ReviewModel("uid", "beach1" "arella", "displayarella", "beach rocks", 5.0));
 
         ArrayList<ParkingLotModel> testLotList = new ArrayList<>();
         testLotList.add(new ParkingLotModel("lot1", "coordsHere", 6.9));
