@@ -1,4 +1,4 @@
-Create new beach. beach name must be sync'd to the beach name when making beachmodel
+Create new beach. **beach name must be sync'd** to the beach name when making beachmodel
 
 ```Java
 FirebaseDatabase root;
