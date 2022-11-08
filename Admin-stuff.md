@@ -2,22 +2,21 @@ Create new beach. **beach name must be sync'd** to the beach name when making be
 
 ```Java
 FirebaseDatabase root;
-        DatabaseReference reference;
-        root = FirebaseDatabase.getInstance();
+                    DatabaseReference reference;
+                    root = FirebaseDatabase.getInstance();
 
 //creating beach
-        ArrayList<ReviewModel> testReviews = new ArrayList<>();
-        testReviews.add(new ReviewModel("uid", "beach1" "eric", "displayeric", "beach sucks", 1.0));
-        testReviews.add(new ReviewModel("uid", "beach1" "arella", "displayarella", "beach rocks", 5.0));
+//REVIEW ARRAYLIST SHOULD BE EMPTY. REVIEWS SHOULD ONLY BE CREATED WITH DATABASEHELPER
+                    ArrayList<ReviewModel> testReviews = new ArrayList<>();
 
-        ArrayList<ParkingLotModel> testLotList = new ArrayList<>();
-        testLotList.add(new ParkingLotModel("lot1", "coordsHere", 6.9));
-        testLotList.add(new ParkingLotModel("lot2", "coordsHere", 6.9));
+                    ArrayList<ParkingLotModel> testLotList = new ArrayList<>();
+                    testLotList.add(new ParkingLotModel("lot1", "addresshere", 6.9, 10.2, 1.0));
+                    testLotList.add(new ParkingLotModel("lot2", "addresshere", 6.9, 2.2, 2.2));
 
-        BeachModel testBeach = new BeachModel("beach1", "idk coords", testLotList, testReviews);
+                    BeachModel testBeach = new BeachModel("beach1", "idk coords", testLotList, testReviews);
 //sending beach to database
-        reference = root.getReference("beaches");
-        reference.child(testBeach.getName()).setValue(testBeach);
+                    reference = root.getReference("beaches");
+                    reference.child(testBeach.getName()).setValue(testBeach);
 
 
 ```
