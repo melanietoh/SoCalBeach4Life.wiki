@@ -7,7 +7,7 @@ FirebaseDatabase root;
 
 //creating beach
 //REVIEW ARRAYLIST SHOULD BE EMPTY. REVIEWS SHOULD ONLY BE CREATED WITH DATABASEHELPER
-                    ArrayList<ReviewModel> testReviews = new ArrayList<>();
+                    HashMap<ReviewModel> testReviews = new HashMap<>();
 
                     ArrayList<ParkingLotModel> testLotList = new ArrayList<>();
                     testLotList.add(new ParkingLotModel("lot1", "addresshere", 6.9, 10.2, 1.0));
