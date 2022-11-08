@@ -122,6 +122,16 @@ DatabaseHelper.createReview("beach2", 2.3, "I hate this beach!");
 
 ```
 
+Delete review. Only works if use rlogged in
+```Java
+/**
+     * Deletes reviews
+     * @param reviewID id of review. stored in ReviewModel.getId
+     * @param beachName name of beach. must match exactly
+     */
+DatabaseHelper.deleteReview("1667887691369", "beach1");
+```
+
 ## Pull user model
 
 generates uer model object. user model contains hashmap of trips/reviews
