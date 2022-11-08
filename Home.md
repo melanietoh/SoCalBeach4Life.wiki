@@ -107,6 +107,25 @@ FirebaseDatabase root = FirebaseDatabase.getInstance();
 ```
 
 
+Search for a specific beach by name. case sensitive.   
+Replace beachNameToSearch with the beach name to search;
+```Java
+String beachNameToSearch = "beach1";
+                    FirebaseDatabase root = FirebaseDatabase.getInstance();
+                    root.getReference("beaches").child(beachNameToSearch).get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DataSnapshot> task) {
+                            if (!task.isSuccessful()) {
+                                Log.e("firebase", "Error getting data", task.getException());
+                            }
+                            else {
+                                BeachModel beachResult = task.getResult().getValue(BeachModel.class);
+                                System.out.println(beachResult);
+                            }
+                        }
+                    });
+```
+
 ## Reviews
 
 Create Review. Beach name (first parameter) must match! User Id is auto pulled in. Function will do nothing if user is not logged in when called.
