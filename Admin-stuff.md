@@ -5,7 +5,8 @@ FirebaseDatabase root;
         DatabaseReference reference;
         root = FirebaseDatabase.getInstance();
 
-ArrayList<ReviewModel> testReviews = new ArrayList<>();
+//creating beach
+        ArrayList<ReviewModel> testReviews = new ArrayList<>();
         testReviews.add(new ReviewModel("uid", "beach1" "eric", "displayeric", "beach sucks", 1.0));
         testReviews.add(new ReviewModel("uid", "beach1" "arella", "displayarella", "beach rocks", 5.0));
 
@@ -14,6 +15,7 @@ ArrayList<ReviewModel> testReviews = new ArrayList<>();
         testLotList.add(new ParkingLotModel("lot2", "coordsHere", 6.9));
 
         BeachModel testBeach = new BeachModel("beach1", "idk coords", testLotList, testReviews);
+//sending beach to database
         reference = root.getReference("beaches");
         reference.child(testBeach.getName()).setValue(testBeach);
 
