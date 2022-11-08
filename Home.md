@@ -26,7 +26,7 @@ FirebaseAuth mAuth = FirebaseAuth.getInstance();
                     DatabaseReference reference;
                     root = FirebaseDatabase.getInstance();
 
-                    UserModel newUser = new UserModel(user.getUid(),user.getEmail(),user.getDisplayName(), new ArrayList<>(), new ArrayList<>());
+                    UserModel newUser = new UserModel(user.getUid(),user.getEmail(),user.getDisplayName(), new HashMap<>(), new HashMap<>());
                     reference = root.getReference("users");
                     reference.child(newUser.getUid()).setValue(newUser);
                 }
