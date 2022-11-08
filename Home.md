@@ -155,3 +155,10 @@ FirebaseDatabase root = FirebaseDatabase.getInstance();
                     });
 ```
 
+
+## Create Trip
+
+must be logged in. NEVER CREATE TRIP OBJECT MANUALLY
+```Java
+DatabaseHelper.createTrip("start", "finish", "beach1", new ParkingLotModel());
+```
