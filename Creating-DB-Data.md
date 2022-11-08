@@ -5,18 +5,19 @@ FirebaseDatabase root;
                     DatabaseReference reference;
                     root = FirebaseDatabase.getInstance();
 
-//creating beach
-//REVIEW ARRAYLIST SHOULD BE EMPTY. REVIEWS SHOULD ONLY BE CREATED WITH DATABASEHELPER
-                    HashMap<ReviewModel> testReviews = new HashMap<>();
+                    //creating beach
+                    //Parking Lots need to be created now as they are static data
+                    ArrayList<ParkingLotModel> parkingLotList = new ArrayList<>();
+                    parkingLotList.add(new ParkingLotModel("lot1", "addresshere", 6.9, 10.2, 1.0));
+                    parkingLotList.add(new ParkingLotModel("lot2", "addresshere", 6.9, 2.2, 2.2));
 
-                    ArrayList<ParkingLotModel> testLotList = new ArrayList<>();
-                    testLotList.add(new ParkingLotModel("lot1", "addresshere", 6.9, 10.2, 1.0));
-                    testLotList.add(new ParkingLotModel("lot2", "addresshere", 6.9, 2.2, 2.2));
+                    //Restaurants are created now as they are static data
+                    ArrayList<RestaurantModel> restaurantList = new ArrayList<>();
+                    restaurantList.add(new RestaurantModel("rest1", "link1", "hours", 11.1, 11.1, 100.0));
 
-                    BeachModel testBeach = new BeachModel("beach1", "idk coords", testLotList, testReviews);
-//sending beach to database
+                    //Creating BeachModel
+                    BeachModel testBeach = new BeachModel("beach1", 1.0, 1.0, parkingLotList, new HashMap<>(), restaurantList);
+                    //sending beach to database
                     reference = root.getReference("beaches");
                     reference.child(testBeach.getName()).setValue(testBeach);
-
-
 ```
