@@ -122,3 +122,26 @@ DatabaseHelper.createReview("beach2", 2.3, "I hate this beach!");
 
 ```
 
+## Pull user model
+
+generates uer model object. user model contains hashmap of trips/reviews
+
+```Java
+FirebaseDatabase root = FirebaseDatabase.getInstance();
+
+                    root.getReference("users").child(user.getUid()).get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DataSnapshot> task) {
+                            if (!task.isSuccessful()) {
+                                Log.e("firebase", "Error getting data", task.getException());
+                            }
+                            else {
+                                //User retrieved
+                                UserModel result = task.getResult().getValue(UserModel.class);
+                                System.out.println(result.getEmail());
+
+                            }
+                        }
+                    });
+```
+
