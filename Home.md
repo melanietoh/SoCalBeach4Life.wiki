@@ -136,8 +136,9 @@ Create Review. Beach name (first parameter) must match! User Id is auto pulled i
      * @param beachName Must match beach name exactly (BeachModel.getName())
      * @param rating double for how many stars out of 5
      * @param message Optional field. Leave empty string if no message. CANNOT BE NULL
+     * @param isAnonymous True if anonymous. False if displayname should be shown
      */
-DatabaseHelper.createReview("beach2", 2.3, "I hate this beach!");
+DatabaseHelper.createReview("beach2", 2.3, "I hate this beach!", false);
 
 ```
 
