@@ -73,6 +73,17 @@ FirebaseAuth mAuth = FirebaseAuth.getInstance();
                 });
 ```
 
+User Logout
+```Java
+FirebaseAuth.getInstance().signOut()
+  .then(function() {
+    // Sign-out successful.
+  })
+  .catch(function(error) {
+    // An error happened
+  });
+```
+
 Accessing User info. Can be done anywhere as long as past login/signin flow
 ```Java
 FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
