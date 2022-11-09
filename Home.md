@@ -180,5 +180,5 @@ FirebaseDatabase root = FirebaseDatabase.getInstance();
 
 must be logged in. NEVER CREATE TRIP OBJECT MANUALLY
 ```Java
-DatabaseHelper.createTrip("start", "mapsLink", "beach1", new ParkingLotModel());
+DatabaseHelper.createTrip("<startTimeAndDat>", DatabaseHelper.generateRouteFromUSC("<destination address>"), "<beachName>", <corresponding parking lot model>);
 ```
