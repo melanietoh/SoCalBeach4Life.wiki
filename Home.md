@@ -1,5 +1,23 @@
 when you use these you will see import issues. Hover and use suggested import. In case of conflict, **DO NOT USE KOTLIN IMPORT.** Always use google import
 
+## Page Refresh
+
+
+Run this AFTER data is pushed to the database. Put intent swap in the *run()* function.
+```Java
+// Redirect to profile view once done
+        final Handler handler = new Handler();
+        handler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                //time delay to allow database to update
+                //Replace code below with relevant Intent swap
+                Intent switchToProfileView = new Intent(SaveTripActivity.this, ProfileActivity.class);
+                startActivity(switchToProfileView);
+            }
+        }, 200);
+```
+
 ## User Stuff
 
 User Registration
