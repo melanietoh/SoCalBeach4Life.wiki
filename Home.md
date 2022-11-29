@@ -15,7 +15,7 @@ Run this AFTER data is pushed to the database. Put intent swap in the *run()* fu
                 Intent switchToProfileView = new Intent(SaveTripActivity.this, ProfileActivity.class);
                 startActivity(switchToProfileView);
             }
-        }, 200);
+        }, 300);
 ```
 
 ## User Stuff
