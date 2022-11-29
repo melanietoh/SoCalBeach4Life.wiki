@@ -11,9 +11,7 @@ Run this AFTER data is pushed to the database. Put intent swap in the *run()* fu
             @Override
             public void run() {
                 //time delay to allow database to update
-                //Replace code below with relevant Intent swap
-                Intent switchToProfileView = new Intent(SaveTripActivity.this, ProfileActivity.class);
-                startActivity(switchToProfileView);
+                //TODO: PUT INTENT SWAP CODE HERE
             }
         }, 300);
 ```
