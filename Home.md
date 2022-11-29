@@ -5,6 +5,10 @@ when you use these you will see import issues. Hover and use suggested import. I
 
 Run this AFTER data is pushed to the database. Put intent swap in the *run()* function.
 ```Java
+//import this version of handler
+import android.os.Handler;
+//...
+
 // Redirect to profile view once done
         final Handler handler = new Handler();
         handler.postDelayed(new Runnable() {
